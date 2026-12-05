@@ -150,7 +150,7 @@ export function WaitlistForm({ source, tone = "page", className }: { source: str
           inputMode="email"
           autoComplete="email"
           spellCheck={false}
-          placeholder="name@example.com"
+          placeholder="you@acme.com"
           value={email}
           onChange={(e) => {
 
