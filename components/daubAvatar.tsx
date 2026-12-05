@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent } from "react"
-import { AVATAR_EYES, AVATAR_SHAPES, DAUB_PRESETS } from "@daubs/shared"
+import { AVATAR_EYES, AVATAR_SHAPES, DAUB_PRESETS } from "@/lib/shared"
 import { cx } from "@/components/ui"
 
 const PRESET_COLOR = new Map(DAUB_PRESETS.map((d) => [d.id, d.color]))

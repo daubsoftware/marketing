@@ -1,4 +1,4 @@
-import { DAUB_PRESETS } from "@daubs/shared"
+import { DAUB_PRESETS } from "@/lib/shared"
 import { DaubAvatar } from "@/components/daubAvatar"
 import { cx } from "@/components/ui"
 import { WaitlistForm } from "@/components/waitlistForm"

@@ -1,4 +1,4 @@
-import { DAUB_MODELS, PLANS } from "@daubs/shared"
+import { DAUB_MODELS, PLANS } from "@/lib/shared"
 import { Plus } from "@/components/icons"
 import { SectionHead } from "@/components/ui"
 

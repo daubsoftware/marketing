@@ -1,6 +1,6 @@
 "use client"
 
-import { PLAN_IDS, PLANS, type PlanId } from "@daubs/shared"
+import { PLAN_IDS, PLANS, type PlanId } from "@/lib/shared"
 import { motion, MotionConfig } from "framer-motion"
 import { ArrowRight, CircleCheck } from "@/components/icons"
 import { button, cx } from "@/components/ui"

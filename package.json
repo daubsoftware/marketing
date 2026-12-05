@@ -10,7 +10,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@daubs/shared": "workspace:*",
     "@hugeicons/core-free-icons": "^4.4.0",
     "framer-motion": "^15.0.1",
     "next": "^16.5.0",

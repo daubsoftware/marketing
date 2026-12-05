@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { DAUB_PRESETS } from "@daubs/shared"
+import { DAUB_PRESETS } from "@/lib/shared"
 import { DAUB_EYES, DaubAvatar, defaultEyes, type DaubEyes, type DaubMood } from "@/components/daubAvatar"
 
 const ACTS: DaubMood[] = ["searching", "reading", "asking", "writing", "calculating", "happy", "happy"]

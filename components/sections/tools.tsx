@@ -1,4 +1,4 @@
-import { DAUB_MODELS, TOOLS, type ToolId } from "@daubs/shared"
+import { DAUB_MODELS, TOOLS, type ToolId } from "@/lib/shared"
 import { GmailLogo, GoogleCalendarLogo, GoogleDriveLogo, ProtonMailLogo } from "@/components/brandLogos"
 import { DaubAvatar } from "@/components/daubAvatar"
 import { Check, Code, Globe } from "@/components/icons"

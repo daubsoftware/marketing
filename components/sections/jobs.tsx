@@ -1,4 +1,4 @@
-import { DAUB_PRESETS } from "@daubs/shared"
+import { DAUB_PRESETS } from "@/lib/shared"
 import { DaubAvatar } from "@/components/daubAvatar"
 import { type AppIcon, Book, Calculator, CalendarAdd, Code, Dumbbell, Globe, Mail, Pen } from "@/components/icons"
 import { SectionHead } from "@/components/ui"

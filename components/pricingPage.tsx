@@ -1,6 +1,6 @@
 "use client"
 
-import { PLAN_IDS, PLANS } from "@daubs/shared"
+import { PLAN_IDS, PLANS } from "@/lib/shared"
 import { motion, MotionConfig } from "framer-motion"
 import { useState } from "react"
 import { ArrowRight, Check, Info, Minus, Plus } from "@/components/icons"

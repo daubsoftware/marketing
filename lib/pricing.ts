@@ -1,4 +1,4 @@
-import { PLANS, scaleLimit, type PlanId } from "@daubs/shared"
+import { PLANS, scaleLimit, type PlanId } from "@/lib/shared"
 
 export const PRICES: Record<PlanId, { monthly: number, yearly?: number } | null> = {
   free: { monthly: 0 },
