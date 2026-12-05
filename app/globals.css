@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: var(--font-raleway), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-page: oklch(97% 0.002 248);
+  --color-surface: oklch(99.4% 0 0);
+  --color-surface-2: oklch(97% 0.002 248);
+  --color-surface-3: oklch(94.5% 0.003 248);
+  --color-raised: oklch(99.4% 0 0);
+  --color-line: oklch(92.5% 0.003 248);
+  --color-line-strong: oklch(87% 0.004 248);
+  --color-ink: oklch(15.3% 0.005 248.2);
+  --color-ink-2: oklch(40% 0.006 248);
+  --color-ink-3: oklch(52% 0.007 248);
+  --color-placeholder: oklch(55% 0.007 248);
+  --color-ink-hover: oklch(27% 0.006 248);
+  --color-on-ink: oklch(99.4% 0 0);
+  --color-accent: oklch(53.2% 0.192 261.7);
+  --color-bad: oklch(54.2% 0.186 27.4);
+  --color-bad-on-ink: oklch(71.1% 0.182 24.8);
+  --color-ok: oklch(53% 0.113 158.1);
+  --color-scrim: oklch(15.3% 0.005 248.2 / 0.32);
+
+  --color-band: oklch(15.3% 0.005 248.2);
+  --color-on-band: oklch(99.4% 0 0);
+  --color-daub-marigold: oklch(83.7% 0.164 84.4);
+
+  --color-white: oklch(99.4% 0 0);
+  --color-black: oklch(15.3% 0.005 248.2);
+}
+
+:root {
+  --halftone-alpha: 0.88;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page: oklch(15.3% 0.005 248.2);
+  --color-surface: oklch(15.3% 0.005 248.2);
+  --color-surface-2: oklch(18.5% 0.006 248);
+  --color-surface-3: oklch(22% 0.007 248);
+  --color-raised: oklch(20.5% 0.007 248);
+  --color-line: oklch(24% 0.007 248);
+  --color-line-strong: oklch(30% 0.008 248);
+  --color-ink: oklch(96.5% 0.002 248);
+  --color-ink-2: oklch(76% 0.006 248);
+  --color-ink-3: oklch(64% 0.008 248);
+  --color-placeholder: oklch(61% 0.008 248);
+  --color-ink-hover: oklch(88% 0.003 248);
+  --color-on-ink: oklch(15.3% 0.005 248.2);
+  --color-accent: oklch(70.8% 0.152 262.8);
+  --color-bad: oklch(71.1% 0.182 24.8);
+  --color-ok: oklch(78.7% 0.146 160.7);
+  --color-scrim: oklch(4% 0.003 248 / 0.62);
+  --halftone-alpha: 0.5;
+  --color-band: oklch(20.5% 0.007 248);
+  --color-on-band: oklch(96.5% 0.002 248);
+}
+
+html {
+  background: var(--color-page);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  background: var(--color-page);
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 200ms ease-out,
+    color 200ms ease-out;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-accent) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    transition: none;
+  }
+}
+
+@layer base {
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@utility focus-ring {
+  outline: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.elev-1 {
+  box-shadow: 0 1px 1px oklch(15.3% 0.005 248.2 / 0.04), 0 2px 4px oklch(15.3% 0.005 248.2 / 0.04), 0 8px 16px -4px oklch(15.3% 0.005 248.2 / 0.06);
+}
+
+.elev-2 {
+  box-shadow: 0 1px 2px oklch(15.3% 0.005 248.2 / 0.05), 0 4px 8px oklch(15.3% 0.005 248.2 / 0.05), 0 16px 32px -8px oklch(15.3% 0.005 248.2 / 0.12);
+}
+
+.elev-btn {
+  box-shadow: 0 1px 0 oklch(99.4% 0 0 / 0.12) inset, 0 1px 2px oklch(15.3% 0.005 248.2 / 0.2), 0 6px 14px -4px oklch(15.3% 0.005 248.2 / 0.35);
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.step-in {
+  animation: step-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 480ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+.js [data-reveal][data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes daub-bob {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.daub-bob {
+  animation: daub-bob 4s ease-in-out infinite;
+}
+
+.dot-screen {
+  background-image: radial-gradient(circle, var(--dot-color, currentColor) 1.2px, transparent 1.75px);
+  background-size: 11px 11px;
+  background-position: center;
+}
+
+details[open]>.faq-body {
+  animation: step-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .step-in,
+  .daub-bob {
+    animation: none;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  details[open]>.faq-body {
+    animation: none;
+  }
+}

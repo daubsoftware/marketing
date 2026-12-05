@@ -1,0 +1,215 @@
+"use client"
+
+import { motion, MotionConfig } from "framer-motion"
+import { useEffect, useState } from "react"
+import { AndroidLogo, AppleLogo, LinuxLogo, WindowsLogo } from "@/components/brandLogos"
+import { ArrowRight, Download, ExternalLink } from "@/components/icons"
+import { button, cx } from "@/components/ui"
+import { detectPlatform, PLATFORMS, type Platform, type PlatformId } from "@/lib/downloads"
+import { APP_URL, WAITLIST_HREF } from "@/lib/site"
+
+const LOGO: Record<PlatformId, (props: { className?: string }) => React.JSX.Element> = {
+  windows: WindowsLogo,
+  macos: AppleLogo,
+  linux: LinuxLogo,
+  ios: AppleLogo,
+  android: AndroidLogo,
+}
+
+const ease = [0.2, 0.8, 0.2, 1] as const
+
+const GROUPS = {
+  desktop: {
+    title: "On your computer",
+    lead: "Everything in the web app, plus a browser on your computer that a Daub can use for you, and Proton Mail through Proton Mail Bridge.",
+    cols: "md:grid-cols-3",
+  },
+  mobile: {
+    title: "On your phone",
+    lead: "Talk to your Daubs wherever you are. Your chats stay in sync with your computer and the web.",
+    cols: "md:grid-cols-2",
+  },
+}
+
+const ring = "radial-gradient(circle at 50% 50%, transparent 52px, black 64px, black 92px, transparent 150px)"
+
+function PlatformCard({ p, index, mine, reveal }: { p: Platform, index: number, mine: boolean, reveal: "load" | "view" }) {
+
+  const Logo = LOGO[p.id]
+  const shown = { opacity: 1, y: 0 }
+
+  return (
+    <motion.li
+      className={cx("group elev-2 relative flex flex-col overflow-hidden rounded-[28px] border bg-raised text-ink", mine ? "border-ink" : "border-line")}
+      initial={{ opacity: 0, y: 24 }}
+      {...(reveal === "load" ? { animate: shown } : { whileInView: shown, viewport: { once: true, margin: "-60px" } })}
+      whileHover={{ y: -6, transition: { duration: 0.2, ease: "easeOut" } }}
+      transition={{ duration: 0.5, delay: (reveal === "load" ? 0.25 : 0) + 0.08 * index, ease }}
+    >
+      <div className="relative grid h-52 place-items-center overflow-hidden border-b border-line bg-surface-2">
+        <div
+          aria-hidden
+          className={cx(
+            "dot-screen absolute inset-0 transition-[color,transform] duration-200 group-hover:scale-105 motion-reduce:transition-none",
+            mine ? "text-ink/45" : "text-ink/20 group-hover:text-ink/35",
+          )}
+          style={{ maskImage: ring, WebkitMaskImage: ring }}
+        />
+        <div
+          aria-hidden
+          className="dot-screen absolute inset-0 text-ink/10"
+          style={{
+            maskImage: "linear-gradient(to bottom, black, transparent 70%)",
+            WebkitMaskImage: "linear-gradient(to bottom, black, transparent 70%)",
+          }}
+        />
+        <Logo className="relative size-14 transition-transform duration-200 group-hover:-translate-y-1 motion-reduce:transition-none" />
+
+        {mine && (
+          <span className="absolute left-4 top-4 rounded-full bg-ink px-2.5 py-1 text-[12px] font-semibold text-on-ink">Your device</span>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col p-6 lg:p-7">
+        <h3 className="text-[24px] font-semibold tracking-[-0.02em]">{p.name}</h3>
+        <p className="mt-1.5 flex-1 text-[16px] leading-snug text-ink-2">{p.detail}</p>
+
+        {p.href ? (
+          <a href={p.href} className={button("primary", "lg", "mt-7 h-14 w-full rounded-2xl")}>
+            <Download className="size-5" />
+            {p.kind === "desktop" ? "Download" : p.action}
+          </a>
+        ) : (
+          <button
+            type="button"
+            disabled
+            className="mt-7 flex h-14 w-full items-center justify-center rounded-2xl bg-surface-3 text-[16px] font-semibold text-ink-3"
+          >
+            Coming soon
+          </button>
+        )}
+      </div>
+    </motion.li>
+  )
+
+}
+
+function Group({
+  id,
+  title,
+  lead,
+  items,
+  mine,
+  reveal,
+  cols,
+}: {
+  id: string
+  title: string
+  lead: string
+  items: Platform[]
+  mine: PlatformId | null
+  reveal: "load" | "view"
+  cols: string
+}) {
+
+  return (
+    <section aria-labelledby={id} className="mt-20">
+      <h2 id={id} className="text-[30px] font-semibold tracking-[-0.02em] sm:text-[36px]">
+        {title}
+      </h2>
+      <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-ink-2 text-pretty">{lead}</p>
+      <ul className={cx("mt-8 grid grid-cols-1 gap-6 lg:gap-8", cols)}>
+        {items.map((p, i) => (
+          <PlatformCard key={p.id} p={p} index={i} mine={p.id === mine} reveal={reveal} />
+        ))}
+      </ul>
+    </section>
+  )
+
+}
+
+export function DownloadPageContent() {
+
+  const [mine, setMine] = useState<PlatformId | null>(null)
+
+  useEffect(() => {
+
+    setMine(detectPlatform())
+
+  }, [])
+
+  const current = PLATFORMS.find((p) => p.id === mine)
+  const ready = current?.href ? current : null
+  const phoneFirst = current?.kind === "mobile"
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="mx-auto max-w-6xl px-4 pb-24 pt-36 sm:px-6 sm:pb-32 sm:pt-44">
+        <div className="text-center">
+          <motion.h1
+            className="mx-auto max-w-3xl text-[44px] font-semibold leading-[1.02] tracking-[-0.03em] text-balance sm:text-[64px] lg:text-[72px]"
+            initial={{ opacity: 0, scale: 0.94, filter: "blur(10px)" }}
+            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+            transition={{ duration: 0.8, type: "spring", bounce: 0.35 }}
+          >
+            Daubs on every device
+          </motion.h1>
+          <motion.p
+            className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-ink-2 text-pretty sm:text-[19px]"
+            initial={{ opacity: 0, y: 12, filter: "blur(5px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            Your Daubs, chats and settings go with you: on your computer, on your phone and in your browser.
+          </motion.p>
+
+          <motion.div
+            className="mt-10 flex flex-col items-center gap-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+          >
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {ready ? (
+                <a href={ready.href} className={button("primary", "lg", "h-14 rounded-2xl px-7")}>
+                  <Download className="size-5" />
+                  {ready.action}
+                </a>
+              ) : (
+                <a href={WAITLIST_HREF} className={button("primary", "lg", "group h-14 rounded-2xl px-7")}>
+                  Join the waitlist
+                  <ArrowRight className="size-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                </a>
+              )}
+              <a href={APP_URL} className={button("secondary", "lg", "group h-14 rounded-2xl px-7")}>
+                Open in your browser
+                <ExternalLink className="size-4" />
+              </a>
+            </div>
+            <p className="min-h-[1lh] text-[15px] text-ink-3">
+              {ready
+                ? "Or pick another device below."
+                : current
+                  ? `Daubs for ${current.name} is coming soon. Join the waitlist and we'll email you when it's out.`
+                  : "The apps are coming soon. Join the waitlist and we'll email you when they're out."}
+            </p>
+          </motion.div>
+        </div>
+
+        {(phoneFirst ? ["mobile", "desktop"] as const : ["desktop", "mobile"] as const).map((kind, i) => (
+          <Group
+            key={kind}
+            id={`${kind}-title`}
+            title={GROUPS[kind].title}
+            lead={GROUPS[kind].lead}
+            items={PLATFORMS.filter((p) => p.kind === kind)}
+            mine={mine}
+            reveal={i === 0 ? "load" : "view"}
+            cols={GROUPS[kind].cols}
+          />
+        ))}
+      </div>
+    </MotionConfig>
+  )
+
+}
