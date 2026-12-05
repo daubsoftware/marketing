@@ -1,7 +1,13 @@
+import { existsSync } from "node:fs"
+import path from "node:path"
 import type { NextConfig } from "next"
+
+const monorepoRoot = path.join(import.meta.dirname, "..")
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  serverExternalPackages: ["postgres"],
+  ...(existsSync(path.join(monorepoRoot, "bun.lock")) ? { turbopack: { root: monorepoRoot } } : {}),
   async redirects() {
 
     return ["privacy", "terms", "cookies", "acceptable-use", "subprocessors", "dpa"].map((d) => ({

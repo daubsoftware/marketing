@@ -7,12 +7,14 @@
     "dev": "next dev --port 3001",
     "build": "next build",
     "start": "next start --port 3001",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:setup": "bun run db/setup.ts"
   },
   "dependencies": {
     "@hugeicons/core-free-icons": "^4.4.0",
     "framer-motion": "^15.0.1",
     "next": "^16.5.0",
+    "postgres": "^3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "svg-path-bbox": "^2.1.0"

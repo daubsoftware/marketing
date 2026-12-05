@@ -1,5 +1,5 @@
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.daubs.app"
-export const WAITLIST_ENDPOINT = process.env.NEXT_PUBLIC_WAITLIST_URL ?? ""
+export const WAITLIST_ENDPOINT = process.env.NEXT_PUBLIC_WAITLIST_URL?.trim() || "/api/waitlist"
 export const WAITLIST_HREF = "/#waitlist"
 export const YOUTUBE_ID = process.env.NEXT_PUBLIC_YOUTUBE_ID ?? ""
 export const DOCS_URL = (process.env.NEXT_PUBLIC_DOCS_URL ?? "https://docs.daubs.app").replace(/\/+$/, "")

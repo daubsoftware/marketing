@@ -8,12 +8,14 @@ import { WAITLIST_ENDPOINT } from "@/lib/site"
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 type State = "idle" | "sending" | "done" | "error"
+type ErrorKind = "invalid" | "rate" | "server"
 
 export function WaitlistForm({ source, tone = "page", className }: { source: string, tone?: "page" | "ink", className?: string }) {
 
   const id = useId()
   const [email, setEmail] = useState("")
   const [state, setState] = useState<State>("idle")
+  const [errorKind, setErrorKind] = useState<ErrorKind | null>(null)
   const [tried, setTried] = useState(false)
   const [already, setAlready] = useState(false)
   const input = useRef<HTMLInputElement>(null)
@@ -21,6 +23,7 @@ export function WaitlistForm({ source, tone = "page", className }: { source: str
   const trap = useRef<HTMLInputElement>(null)
   const ink = tone === "ink"
   const valid = EMAIL.test(email.trim())
+  const invalidInput = (tried && !valid) || (state === "error" && errorKind === "invalid")
 
   const problem =
     tried && !valid
@@ -28,7 +31,11 @@ export function WaitlistForm({ source, tone = "page", className }: { source: str
         ? "That doesn't look like an email. Check for a typo."
         : "Enter your email to join."
       : state === "error"
-        ? "We couldn't add you just now. Try again in a moment."
+        ? errorKind === "invalid"
+          ? "That doesn't look like an email. Check for a typo."
+          : errorKind === "rate"
+            ? "Too many attempts. Try again in a moment."
+            : "We couldn't add you just now. Try again in a moment."
         : null
 
   const finish = (wasAlready: boolean) => {
@@ -62,10 +69,9 @@ export function WaitlistForm({ source, tone = "page", className }: { source: str
     if (trap.current?.value) return finish(false)
 
     setState("sending")
+    setErrorKind(null)
 
     try {
-
-      if (!WAITLIST_ENDPOINT) throw new Error("NEXT_PUBLIC_WAITLIST_URL is not set")
 
       const res = await fetch(WAITLIST_ENDPOINT, {
         method: "POST",
@@ -75,11 +81,29 @@ export function WaitlistForm({ source, tone = "page", className }: { source: str
 
       if (res.ok || res.status === 409) return finish(res.status === 409)
 
+      if (res.status === 400) {
+
+        setErrorKind("invalid")
+        setState("error")
+        input.current?.focus()
+        return
+
+      }
+
+      if (res.status === 429) {
+
+        setErrorKind("rate")
+        setState("error")
+        return
+
+      }
+
       throw new Error(`waitlist: HTTP ${res.status}`)
 
     } catch (err) {
 
       console.warn(err)
+      setErrorKind("server")
       setState("error")
 
     }
@@ -132,10 +156,15 @@ export function WaitlistForm({ source, tone = "page", className }: { source: str
 
             setEmail(e.target.value)
 
-            if (state === "error") setState("idle")
+            if (state === "error") {
+
+              setState("idle")
+              setErrorKind(null)
+
+            }
 
           }}
-          aria-invalid={!!problem && state !== "error"}
+          aria-invalid={invalidInput}
           aria-describedby={problem ? `${id}-problem` : undefined}
           className={cx(
             "h-12 min-w-0 shrink-0 rounded-xl border px-4 text-[16px] sm:flex-1 sm:shrink outline-none transition-[border-color,box-shadow] duration-150",
@@ -143,7 +172,7 @@ export function WaitlistForm({ source, tone = "page", className }: { source: str
             ink
               ? "border-on-ink/20 bg-on-ink/8 text-on-ink placeholder:text-on-ink/55 dark:border-line-strong dark:bg-surface dark:text-ink dark:placeholder:text-placeholder"
               : "border-line-strong bg-surface text-ink placeholder:text-placeholder",
-            problem && state !== "error" && (ink ? "border-bad-on-ink dark:border-bad" : "border-bad"),
+            invalidInput && (ink ? "border-bad-on-ink dark:border-bad" : "border-bad"),
           )}
         />
         <button
