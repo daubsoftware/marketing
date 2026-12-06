@@ -4,7 +4,7 @@ import { ArrowRight, TikTok } from "@/components/icons"
 import { StatusBadge } from "@/components/statusBadge"
 import { FOOTER, SOCIALS, WAITLIST_HREF } from "@/lib/site"
 
-const link = "focus-ring -mx-1 inline-flex min-h-10 items-center gap-2 rounded px-1 sm:min-h-8 text-[15px] text-ink-2 transition-colors duration-150 hover:text-ink"
+const link = "focus-ring -mx-1 inline-flex min-h-11 min-w-11 items-center gap-2 rounded px-1 sm:min-h-8 text-[15px] text-ink-2 transition-colors duration-150 hover:text-ink"
 
 const SOCIAL_ICON: Record<(typeof SOCIALS)[number]["id"], (props: { className?: string }) => React.JSX.Element> = {
   x: XSocialLogo,

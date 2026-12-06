@@ -116,7 +116,7 @@ export function PricingPageContent() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.15 }}
             >
-              <p className="flex items-center gap-3 rounded-2xl border border-accent/20 bg-accent/10 px-5 py-3.5 text-left text-[14px] font-medium text-accent">
+              <p className="flex items-center gap-3 rounded-2xl border border-accent/20 bg-accent/10 px-5 py-3.5 text-left text-[14px] font-medium text-[color-mix(in_oklab,var(--color-accent)_80%,var(--color-ink))]">
                 <Info className="size-5 shrink-0" />
                 <span>
                   Paid plans aren&apos;t on sale yet. Daubs opens from the{" "}
@@ -145,7 +145,7 @@ export function PricingPageContent() {
                 aria-label="Bill yearly"
                 onClick={() => setCycle((c) => (c === "monthly" ? "yearly" : "monthly"))}
                 className={cx(
-                  "focus-ring relative inline-flex h-10 w-20 items-center rounded-full shadow-inner transition-colors duration-200",
+                  "focus-ring relative inline-flex h-10 w-20 items-center rounded-full shadow-inner transition-colors duration-200 after:absolute after:-inset-y-0.5 after:inset-x-0 after:content-['']",
                   cycle === "yearly" ? "bg-ink" : "bg-surface-3 hover:bg-line-strong",
                 )}
               >

@@ -25,7 +25,7 @@ export function LegalPage({
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
-                className="focus-ring -mx-1 inline-flex min-h-10 items-center rounded px-1 text-[15px] text-ink-2 transition-colors duration-150 hover:text-ink"
+                className="focus-ring -mx-1 inline-flex min-h-11 items-center rounded px-1 text-[15px] text-ink-2 transition-colors duration-150 hover:text-ink"
               >
                 {s.title}
               </a>

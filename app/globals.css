@@ -172,6 +172,36 @@ body {
   animation: daub-bob 4s ease-in-out infinite;
 }
 
+@keyframes sparkle {
+
+  0% {
+    opacity: 0;
+    scale: 0;
+    rotate: 75deg;
+  }
+
+  50% {
+    opacity: 1;
+    scale: var(--sparkle-scale, 1);
+    rotate: 120deg;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 0;
+    rotate: 150deg;
+  }
+}
+
+.sparkle {
+  translate: -50% -50%;
+  animation: sparkle 800ms ease-in-out infinite both;
+}
+
+[data-paused="true"]>.sparkle {
+  animation-play-state: paused;
+}
+
 .dot-screen {
   background-image: radial-gradient(circle, var(--dot-color, currentColor) 1.2px, transparent 1.75px);
   background-size: 11px 11px;
@@ -201,5 +231,9 @@ details summary::-webkit-details-marker {
 
   details[open]>.faq-body {
     animation: none;
+  }
+
+  .sparkle {
+    display: none;
   }
 }

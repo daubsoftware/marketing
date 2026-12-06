@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { DAUB_PRESETS } from "@/lib/shared"
 import { DAUB_EYES, DaubAvatar, defaultEyes, type DaubEyes, type DaubMood } from "@/components/daubAvatar"
+import { SparklesText } from "@/components/sparklesText"
 
 const ACTS: DaubMood[] = ["searching", "reading", "asking", "writing", "calculating", "happy", "happy"]
 
@@ -119,7 +120,7 @@ export function Parade() {
           data-reveal
           className="text-[36px] font-semibold leading-[1.05] tracking-[-0.025em] text-balance sm:text-[48px] lg:text-[56px]"
         >
-          Your own team of AI helpers
+          Your own team of AI <SparklesText>helpers</SparklesText>
         </h2>
         <div data-reveal style={{ "--i": 1 } as React.CSSProperties} className="space-y-3 text-[17px] leading-relaxed text-ink-2 lg:pt-2">
           <p>

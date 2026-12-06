@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh font-sans text-ink">
         <a
           href="#main"
-          className="focus-ring fixed left-3 top-3 z-50 -translate-y-20 rounded-lg bg-ink px-4 py-2.5 text-[15px] font-semibold text-on-ink transition-transform duration-150 focus-visible:translate-y-0"
+          className="focus-ring fixed left-3 top-3 z-50 -translate-y-20 inline-flex min-h-11 items-center rounded-lg bg-ink px-4 text-[15px] font-semibold text-on-ink transition-transform duration-150 focus-visible:translate-y-0"
         >
           Skip to content
         </a>
