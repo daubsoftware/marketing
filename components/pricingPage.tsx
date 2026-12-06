@@ -186,7 +186,7 @@ export function PricingPageContent() {
               <h2 id="compare-title" className="text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[48px]">
                 Every plan, side by side
               </h2>
-              <p className="mt-4 text-[15px] text-on-band/65">Daily allowances reset at midnight UTC.</p>
+              <p className="mt-4 text-[15px] text-on-band/65">Daily allowances reset at midnight UTC</p>
             </div>
 
             <div className="w-full overflow-x-auto pb-6">
