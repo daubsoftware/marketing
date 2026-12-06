@@ -170,7 +170,7 @@ export function Tools() {
           </li>
         ))}
       </ul>
-      <p className="mt-6 text-[15px] text-ink-3">Also: a calculator, date and time, reading files and pages, and a browser on your computer in the desktop app.</p>
+      <p className="mt-6 text-[15px] text-ink-3">Also: a calculator, date and time, reading files and pages, and a browser.</p>
     </section>
   )
 }
