@@ -168,7 +168,7 @@ export const TOOLS = [
   { id: "read_file", label: "Read files", hint: "Reads the text, PDF, CSV and JSON files you attach to a message." },
   { id: "run_code", label: "Run code", hint: "Writes and runs JavaScript or TypeScript in a sandbox to compute, parse or check things." },
   { id: "ask_daub", label: "Ask other Daubs", hint: "Asks another of your Daubs when a question fits it better, then answers you itself." },
-  { id: "cloud_browser", label: "Cloud browser", hint: "Reads pages a plain link can't (tables, embedded content) and goes through whole sites to find what you asked." },
+  { id: "cloud_browser", label: "Cloud browser", hint: "Reads pages a plain link can't and goes through whole sites to find what you asked." },
   { id: "local_browser", label: "Local browser", hint: "In the Daubs desktop app: searches and browses in a browser on your computer, clicks and fills in forms." },
   { id: "memory", label: "Memory", hint: "Remembers what matters about you across chats. You can see and change everything it keeps in Settings." },
   { id: "gmail", label: "Gmail", hint: "Finds and reads your email and writes drafts. Nothing is sent until you press Send." },

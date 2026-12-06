@@ -69,7 +69,7 @@ const CARDS: { title: string, body: string, tint: string, scene: React.ReactNode
   },
   {
     title: "Remembers you",
-    body: "With Memory on, a Daub keeps what matters about you across chats. You can see and change all of it.",
+    body: "With Memory on, a Daub keeps what matters about you across chats.",
     tint: "#976DFF",
     scene: (
       <div className={`${panel} max-w-[250px] px-4 py-3`}>
