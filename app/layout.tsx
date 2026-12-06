@@ -15,7 +15,7 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Daubs: make a Daub for anything", template: "%s · Daubs" },
+  title: { default: "Make Your Own AI Agents | Daubs", template: "%s | Daubs" },
   description,
   applicationName: "Daubs",
   alternates: { canonical: "/" },
@@ -23,10 +23,10 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Daubs",
     url: "/",
-    title: "Daubs: make a Daub for anything",
+    title: "Make Your Own AI Agents | Daubs",
     description,
   },
-  twitter: { card: "summary_large_image", title: "Daubs: make a Daub for anything", description },
+  twitter: { card: "summary_large_image", title: "Make Your Own AI Agents | Daubs", description },
 }
 
 export const viewport: Viewport = {
