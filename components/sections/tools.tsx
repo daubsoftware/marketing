@@ -33,7 +33,7 @@ const panel = "elev-1 mx-auto rounded-xl border border-line bg-raised"
 const CARDS: { title: string, body: string, tint: string, scene: React.ReactNode }[] = [
   {
     title: "Works in your accounts",
-    body: "Connect Gmail, Google Calendar and Google Drive. Proton Mail works through the desktop app.",
+    body: "Connect Gmail, Google Calendar and Google Drive, Proton Mail, Notion, OneDrive and more.",
     tint: "#4589F7",
     scene: (
       <div className="mx-auto grid w-fit grid-cols-4 gap-3">
