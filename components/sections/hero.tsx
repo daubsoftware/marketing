@@ -18,7 +18,7 @@ export function Hero() {
             Make a Daub for <MorphingText words={HERO_WORDS} />
           </h1>
           <p className="mt-6 max-w-lg text-[18px] leading-relaxed text-ink-2 text-pretty sm:text-[20px]">
-            AI assistants, each made for one thing you do and tuned to how you do it.
+            AI assistants, each made for one thing you do and tuned to how you do it
           </p>
           <WaitlistForm source="hero" className="mt-9" />
         </div>
