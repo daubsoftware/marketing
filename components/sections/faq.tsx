@@ -15,11 +15,11 @@ const FAQ: { q: string, a: string }[] = [
   },
   {
     q: "How much does Daubs cost?",
-    a: "For now Daubs is open only to beta testers, who don't pay while they help us test it. After the beta there are three plans, Pro, Ultra and Max, with every Daub and every tool and more room each day the higher you go. There's no free plan.",
+    a: "For now Daubs is open only to beta testers, who get Max without paying while they help us test it. After the beta there are three plans, Pro, Ultra and Max, with every Daub and every tool and more room each day the higher you go. There's no free plan.",
   },
   {
     q: "Which AI models do Daubs run on?",
-    a: `Each Daub runs on ${models}. You choose per Daub when you make it, and you can change it later.`,
+    a: `Each Daub runs on ${models}. You choose per Daub when you make it, and you can change it later. Claude Haiku is on Ultra and Max.`,
   },
   {
     q: "Can a Daub look things up online?",

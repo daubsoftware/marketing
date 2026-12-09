@@ -30,11 +30,11 @@ const ROWS = COMPARE.flatMap((g) => g.rows)
 const FAQ: { q: string, a: string }[] = [
   {
     q: "Is there a free plan?",
-    a: "No. For now Daubs is open only to beta testers, who get in from the waitlist and don't pay while they help us test it. After the beta there are three plans: Pro, Ultra and Max.",
+    a: "No. For now Daubs is open only to beta testers, who get in from the waitlist and get Max without paying while they help us test it. After the beta there are three plans: Pro, Ultra and Max.",
   },
   {
     q: "How are the plans different?",
-    a: "Only in how much room you get each day: messages, searches, code runs and other tool uses, and how many Daubs you can make. The Daubs, tools and models are the same on every plan.",
+    a: "In how much room you get each day (messages, searches, code runs, other tool uses and your AI budget), how many Daubs you can make, and the models. Every plan has every Daub, every tool and DeepSeek. Ultra and Max add Claude Haiku.",
   },
   {
     q: "When can I get Pro, Ultra or Max?",
@@ -107,7 +107,7 @@ export function PricingPageContent() {
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              Every plan gets every Daub, every tool and every model. Bigger plans give you more room each day.
+              Every plan gets every Daub and every tool. Ultra and Max add Claude, and bigger plans give you more room each day.
             </motion.p>
 
             <motion.div
@@ -119,7 +119,7 @@ export function PricingPageContent() {
               <p className="flex items-center gap-3 rounded-2xl border border-accent/20 bg-accent/10 px-5 py-3.5 text-left text-[14px] font-medium text-[color-mix(in_oklab,var(--color-accent)_80%,var(--color-ink))]">
                 <Info className="size-5 shrink-0" />
                 <span>
-                  Daubs is in beta and open only to beta testers. Plans go on sale after it. Get in from the{" "}
+                  Daubs is in beta and open only to beta testers, who get Max for free. Plans go on sale after it. Get in from the{" "}
                   <a
                     href={WAITLIST_HREF}
                     className="focus-ring group inline-flex items-center gap-1 rounded font-bold underline underline-offset-2 transition-colors duration-150 hover:text-ink"

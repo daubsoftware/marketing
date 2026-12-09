@@ -125,6 +125,7 @@ export interface Plan {
   allowance: number
   perMinute: number
   daubs: number
+  claude: boolean
   perks: string[]
 }
 
@@ -136,7 +137,8 @@ export const PLANS: Record<PlanId, Plan> = {
     allowance: 5,
     perMinute: 40,
     daubs: 100,
-    perks: ["Every Daub, every tool and every model", "Daily allowances that reset at midnight UTC", "Up to 100 Daubs"],
+    claude: false,
+    perks: ["Every Daub and every tool", "DeepSeek, fast and thorough", "Up to 100 Daubs"],
   },
   ultra: {
     id: "ultra",
@@ -145,7 +147,8 @@ export const PLANS: Record<PlanId, Plan> = {
     allowance: 20,
     perMinute: 60,
     daubs: 300,
-    perks: ["4× Pro's messages, tokens and tool uses", "Up to 300 Daubs", "Faster bursts: 60 messages a minute"],
+    claude: true,
+    perks: ["Claude Haiku as well as DeepSeek", "4× Pro's messages, tokens and tool uses", "Up to 300 Daubs"],
   },
   max: {
     id: "max",
@@ -154,6 +157,7 @@ export const PLANS: Record<PlanId, Plan> = {
     allowance: 50,
     perMinute: 100,
     daubs: 1000,
+    claude: true,
     perks: ["10× Pro's messages, tokens and tool uses", "Up to 1,000 Daubs", "Fastest bursts: 100 messages a minute"],
   },
 }
