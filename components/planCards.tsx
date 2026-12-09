@@ -10,7 +10,7 @@ import { WAITLIST_HREF } from "@/lib/site"
 export type Cycle = "monthly" | "yearly"
 
 const POPULAR: PlanId = "pro"
-const PLUS: Partial<Record<PlanId, string>> = { pro: "Everything in Free, plus:", ultra: "Everything in Pro, plus:" }
+const PLUS: Partial<Record<PlanId, string>> = { ultra: "Everything in Pro, plus:", max: "Everything in Ultra, plus:" }
 
 const money = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`
 

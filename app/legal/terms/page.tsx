@@ -86,7 +86,8 @@ export default function TermsPage() {
           title: "Plans and payment",
           body: (
             <p>
-              Daubs has a free plan; its limits are on the <A href="/pricing">Pricing</A> page. Paid plans aren&apos;t on sale yet. Before
+              Daubs is in beta and open only to beta testers, who don&apos;t pay while it lasts. There&apos;s no free plan: Pro, Ultra and Max
+              and their limits are on the <A href="/pricing">Pricing</A> page, but they aren&apos;t on sale yet. Before
               they are, these terms will say how paying, renewing and cancelling work.
             </p>
           ),

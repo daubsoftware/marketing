@@ -3,7 +3,7 @@ import { PricingPageContent } from "@/components/pricingPage"
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "Free to start, with every Daub and every tool. Compare the daily allowances of Free, Pro and Ultra.",
+  description: "Every plan gets every Daub and every tool. Compare the daily allowances of Pro, Ultra and Max.",
   alternates: { canonical: "/pricing" },
 }
 

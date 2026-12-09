@@ -1,4 +1,4 @@
-import { DAUB_MODELS, PLANS } from "@/lib/shared"
+import { DAUB_MODELS } from "@/lib/shared"
 import { Plus } from "@/components/icons"
 import { SectionHead } from "@/components/ui"
 
@@ -14,8 +14,8 @@ const FAQ: { q: string, a: string }[] = [
     a: "We're letting people in from the waitlist a group at a time. Leave your email and we'll write when your spot opens.",
   },
   {
-    q: "Is Daubs free?",
-    a: `Yes. The Free plan includes every Daub and every tool, with daily allowances that reset at midnight UTC, and up to ${PLANS.free.daubs} Daubs of your own. Pro and Ultra, with more room each day, are coming soon.`,
+    q: "How much does Daubs cost?",
+    a: "For now Daubs is open only to beta testers, who don't pay while they help us test it. After the beta there are three plans, Pro, Ultra and Max, with every Daub and every tool and more room each day the higher you go. There's no free plan.",
   },
   {
     q: "Which AI models do Daubs run on?",

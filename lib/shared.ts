@@ -115,7 +115,7 @@ export const DAUB_MODELS = [
 ] as const
 
 export type DaubModelId = (typeof DAUB_MODELS)[number]["id"]
-export const PLAN_IDS = ["free", "pro", "ultra"] as const
+export const PLAN_IDS = ["pro", "ultra", "max"] as const
 export type PlanId = (typeof PLAN_IDS)[number]
 
 export interface Plan {
@@ -129,15 +129,6 @@ export interface Plan {
 }
 
 export const PLANS: Record<PlanId, Plan> = {
-  free: {
-    id: "free",
-    name: "Free",
-    tagline: "Everything you need to get going.",
-    allowance: 1,
-    perMinute: 20,
-    daubs: 30,
-    perks: ["Every Daub and every tool", "Daily allowances that reset at midnight UTC", "Up to 30 Daubs"],
-  },
   pro: {
     id: "pro",
     name: "Pro",
@@ -145,16 +136,25 @@ export const PLANS: Record<PlanId, Plan> = {
     allowance: 5,
     perMinute: 40,
     daubs: 100,
-    perks: ["5× the messages, tokens and tool uses", "Up to 100 Daubs", "Faster bursts: 40 messages a minute"],
+    perks: ["Every Daub, every tool and every model", "Daily allowances that reset at midnight UTC", "Up to 100 Daubs"],
   },
   ultra: {
     id: "ultra",
     name: "Ultra",
-    tagline: "The most room for heavy, all-day use.",
+    tagline: "More room for heavy, all-day use.",
     allowance: 20,
     perMinute: 60,
     daubs: 300,
-    perks: ["20× the messages, tokens and tool uses", "Up to 300 Daubs", "Fastest bursts: 60 messages a minute"],
+    perks: ["4× Pro's messages, tokens and tool uses", "Up to 300 Daubs", "Faster bursts: 60 messages a minute"],
+  },
+  max: {
+    id: "max",
+    name: "Max",
+    tagline: "The most room, for when your Daubs never stop.",
+    allowance: 50,
+    perMinute: 100,
+    daubs: 1000,
+    perks: ["10× Pro's messages, tokens and tool uses", "Up to 1,000 Daubs", "Fastest bursts: 100 messages a minute"],
   },
 }
 

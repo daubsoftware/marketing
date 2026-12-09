@@ -29,16 +29,16 @@ const ROWS = COMPARE.flatMap((g) => g.rows)
 
 const FAQ: { q: string, a: string }[] = [
   {
-    q: "Can I use Daubs for free?",
-    a: `Yes. Free includes every Daub, every tool and every model, with daily allowances and up to ${PLANS.free.daubs} Daubs of your own. You get it when your spot on the waitlist opens.`,
+    q: "Is there a free plan?",
+    a: "No. For now Daubs is open only to beta testers, who get in from the waitlist and don't pay while they help us test it. After the beta there are three plans: Pro, Ultra and Max.",
   },
   {
-    q: "What do paid plans add?",
-    a: "More room each day: more messages, searches, code runs and other tool uses, and more Daubs. The Daubs, tools and models are the same on every plan.",
+    q: "How are the plans different?",
+    a: "Only in how much room you get each day: messages, searches, code runs and other tool uses, and how many Daubs you can make. The Daubs, tools and models are the same on every plan.",
   },
   {
-    q: "When can I get Pro or Ultra?",
-    a: "They aren't on sale yet. When they are, their prices will be on this page.",
+    q: "When can I get Pro, Ultra or Max?",
+    a: "They aren't on sale yet. When they are, their prices will be on this page. Until then, join the waitlist to become a beta tester.",
   },
   {
     q: "What happens when I use up a daily allowance?",
@@ -99,7 +99,7 @@ export function PricingPageContent() {
               animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
               transition={{ duration: 0.8, type: "spring", bounce: 0.35 }}
             >
-              Free to start, room to grow
+              Pick the room you need
             </motion.h1>
             <motion.p
               className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-ink-2 text-pretty sm:text-[19px]"
@@ -107,7 +107,7 @@ export function PricingPageContent() {
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              Every plan gets every Daub, every tool and every model. Paid plans give you more room each day.
+              Every plan gets every Daub, every tool and every model. Bigger plans give you more room each day.
             </motion.p>
 
             <motion.div
@@ -119,7 +119,7 @@ export function PricingPageContent() {
               <p className="flex items-center gap-3 rounded-2xl border border-accent/20 bg-accent/10 px-5 py-3.5 text-left text-[14px] font-medium text-[color-mix(in_oklab,var(--color-accent)_80%,var(--color-ink))]">
                 <Info className="size-5 shrink-0" />
                 <span>
-                  Paid plans aren&apos;t on sale yet. Daubs opens from the{" "}
+                  Daubs is in beta and open only to beta testers. Plans go on sale after it. Get in from the{" "}
                   <a
                     href={WAITLIST_HREF}
                     className="focus-ring group inline-flex items-center gap-1 rounded font-bold underline underline-offset-2 transition-colors duration-150 hover:text-ink"
@@ -190,7 +190,7 @@ export function PricingPageContent() {
             </div>
 
             <div className="w-full overflow-x-auto pb-6">
-              <div role="table" aria-label="What Free, Pro and Ultra include" className="min-w-[340px]">
+              <div role="table" aria-label="What Pro, Ultra and Max include" className="min-w-[340px]">
                 <div role="row" className="grid grid-cols-[1.5fr_1fr_1fr_1fr] gap-2 sm:grid-cols-[1.6fr_1fr_1fr_1fr] sm:gap-4 border-b border-on-band/15 py-5 text-[13px] font-bold uppercase tracking-wider sm:text-[14px]">
                   <div role="columnheader">
                     <span className="sr-only">Feature</span>
@@ -213,7 +213,7 @@ export function PricingPageContent() {
                       {row.hint && <span className="mt-0.5 block text-[13px] font-normal text-on-band/60">{row.hint}</span>}
                     </div>
                     {PLAN_IDS.map((id) => (
-                      <div key={id} role="cell" className={cx("flex justify-center text-[15px] font-bold sm:text-[16px]", id === "free" ? "text-on-band/80" : "text-on-band")}>
+                      <div key={id} role="cell" className="flex justify-center text-[15px] font-bold text-on-band sm:text-[16px]">
                         <Value v={row.values[id]} />
                       </div>
                     ))}
