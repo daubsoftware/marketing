@@ -33,6 +33,7 @@ import {
   SparklesIcon,
   Moon02Icon,
   PlusSignIcon,
+  RssIcon,
   Search01Icon,
   SourceCodeSquareIcon,
   SquareLock02Icon,
@@ -89,6 +90,7 @@ export const Brain = make(Brain02Icon, "Brain")
 export const Mail = make(Mail01Icon, "Mail")
 export const CalendarAdd = make(CalendarAdd01Icon, "CalendarAdd")
 export const Folder = make(Folder01Icon, "Folder")
+export const Rss = make(RssIcon, "Rss")
 
 export const TikTok = make(TiktokIcon, "TikTok")
 

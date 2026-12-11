@@ -21,6 +21,7 @@ export const FOOTER = [
   {
     title: "Resources",
     links: [
+      { href: "/blogs", label: "Blog" },
       { href: DOCS_URL, label: "Docs" },
       { href: `${DOCS_URL}/quickstart`, label: "Quickstart" },
       { href: `${DOCS_URL}/tools/overview`, label: "Tools guide" },
@@ -54,7 +55,7 @@ export const NAV = [
   // { href: "/features", label: "Features" }, // planned
   { href: "/pricing", label: "Pricing" },
   { href: "/download", label: "Download" },
-  // { href: "/blog", label: "Blog" }, // planned
+  { href: "/blogs", label: "Blog" },
   // { href: "/changelog", label: "Changelog" } // planned
 ] as const
 
