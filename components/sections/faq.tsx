@@ -2,7 +2,7 @@ import { DAUB_MODELS } from "@/lib/shared"
 import { Plus } from "@/components/icons"
 import { SectionHead } from "@/components/ui"
 
-const models = DAUB_MODELS.map((m) => m.label).join(" or ")
+const models = new Intl.ListFormat("en", { type: "disjunction" }).format(DAUB_MODELS.map((m) => m.label))
 
 const FAQ: { q: string, a: string }[] = [
   {
@@ -19,7 +19,7 @@ const FAQ: { q: string, a: string }[] = [
   },
   {
     q: "Which AI models do Daubs run on?",
-    a: `Each Daub runs on ${models}. You choose per Daub when you make it, and you can change it later. Claude Haiku is on Ultra and Max.`,
+    a: `Each Daub runs on ${models}. You choose per Daub when you make it, and you can change it later. Claude Haiku is on Ultra and Max, Claude Sonnet on Max.`,
   },
   {
     q: "Can a Daub look things up online?",

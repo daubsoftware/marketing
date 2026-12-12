@@ -112,6 +112,7 @@ export const DAUB_PRESETS: DaubPreset[] = [
 export const DAUB_MODELS = [
   { id: "deepseek-flash", label: "DeepSeek", hint: "Fast and thorough. The default." },
   { id: "claude-haiku-5-5", label: "Claude Haiku", hint: "Anthropic's quick model. Warm, careful writing." },
+  { id: "claude-sonnet-5-5", label: "Claude Sonnet", hint: "Anthropic's stronger model. Best at multi-step work." },
 ] as const
 
 export type DaubModelId = (typeof DAUB_MODELS)[number]["id"]
@@ -126,6 +127,7 @@ export interface Plan {
   perMinute: number
   daubs: number
   claude: boolean
+  sonnet: boolean
   perks: string[]
 }
 
@@ -138,6 +140,7 @@ export const PLANS: Record<PlanId, Plan> = {
     perMinute: 40,
     daubs: 100,
     claude: false,
+    sonnet: false,
     perks: ["Every Daub and every tool", "DeepSeek, fast and thorough", "Up to 100 Daubs"],
   },
   ultra: {
@@ -148,6 +151,7 @@ export const PLANS: Record<PlanId, Plan> = {
     perMinute: 60,
     daubs: 300,
     claude: true,
+    sonnet: false,
     perks: ["Claude Haiku as well as DeepSeek", "4× Pro's messages, tokens and tool uses", "Up to 300 Daubs"],
   },
   max: {
@@ -158,7 +162,8 @@ export const PLANS: Record<PlanId, Plan> = {
     perMinute: 100,
     daubs: 1000,
     claude: true,
-    perks: ["10× Pro's messages, tokens and tool uses", "Up to 1,000 Daubs", "Fastest bursts: 100 messages a minute"],
+    sonnet: true,
+    perks: ["Claude Sonnet, also for using your computer", "10× Pro's messages, tokens and tool uses", "Up to 1,000 Daubs", "Fastest bursts: 100 messages a minute"],
   },
 }
 

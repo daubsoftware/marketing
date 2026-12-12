@@ -59,7 +59,7 @@ export const COMPARE: CompareGroup[] = [
   {
     title: "Models and room",
     rows: [
-      { label: "Models", values: Object.fromEntries((Object.keys(PLANS) as PlanId[]).map((id) => [id, PLANS[id].claude ? "DeepSeek, Claude Haiku" : "DeepSeek"])) as Record<PlanId, string> },
+      { label: "Models", values: Object.fromEntries((Object.keys(PLANS) as PlanId[]).map((id) => [id, PLANS[id].sonnet ? "DeepSeek, Claude Haiku, Claude Sonnet" : PLANS[id].claude ? "DeepSeek, Claude Haiku" : "DeepSeek"])) as Record<PlanId, string> },
       { label: "Daubs you can make", values: { pro: n(PLANS.pro.daubs), ultra: n(PLANS.ultra.daubs), max: n(PLANS.max.daubs) } },
       { label: "Messages a minute", values: { pro: n(PLANS.pro.perMinute), ultra: n(PLANS.ultra.perMinute), max: n(PLANS.max.perMinute) } },
     ],

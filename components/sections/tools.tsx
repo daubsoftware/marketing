@@ -143,7 +143,7 @@ const CARDS: { title: string, body: string, tint: string, scene: React.ReactNode
 
 export function Tools() {
 
-  const models = DAUB_MODELS.map((m) => m.label).join(" or ")
+  const models = new Intl.ListFormat("en", { type: "disjunction" }).format(DAUB_MODELS.map((m) => m.label))
 
   return (
     <section aria-labelledby="tools-title" id="tools" className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
