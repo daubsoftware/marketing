@@ -60,10 +60,10 @@ export const NAV = [
 ] as const
 
 export const SOCIALS = [
-  { id: "x", label: "X", href: "https://x.com/" },
-  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@" },
-  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
-  { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@" },
-  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/" },
+  { id: "x", label: "X", href: "https://x.com/daubsapp" },
+  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@daubsapp" },
+  // { id: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
+  // { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@" },
+  // { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/" },
   { id: "discord", label: "Discord", href: "https://discord.gg/" }
 ] as const
