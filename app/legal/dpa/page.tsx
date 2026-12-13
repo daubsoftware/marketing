@@ -38,7 +38,7 @@ export default function DpaPage() {
             <>
               <p>
                 <strong className={b}>You</strong> are the controller of the personal data you put into Daubs: in messages, files you attach and
-                accounts you connect. <strong className={b}>We</strong> are your processor for that data.
+                accounts you connect. <strong className={b}>We</strong>, Daubs Software, are your processor for that data.
               </p>
               <p>
                 For your own account details, sign-in, analytics and error reports, we decide how the data is used, so we&apos;re the controller.

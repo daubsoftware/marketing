@@ -18,7 +18,7 @@ export default function TermsPage() {
       updated="5 December 2026"
       intro={
         <p>
-          These terms apply when you use Daubs: this website and the app at dash.daubs.app. By making an account you agree to them. How we handle
+          These terms are between you and Daubs Software (“we”, “us”) and apply when you use Daubs: this website and the app at dash.daubs.app. By making an account you agree to them. How we handle
           your data is in the <A href="/legal/privacy">Privacy Policy</A>.
         </p>
       }

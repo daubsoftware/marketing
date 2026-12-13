@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       updated="5 December 2026"
       intro={
         <p>
-          This page covers www.daubs.app and the Daubs app at dash.daubs.app. In short: we keep what we need to run your Daubs, your conversations
+          This page covers www.daubs.app and the Daubs app at dash.daubs.app, run by Daubs Software (“we”, “us”). In short: we keep what we need to run your Daubs, your conversations
           never go to analytics or error reports, and you can download or delete your data.
         </p>
       }
