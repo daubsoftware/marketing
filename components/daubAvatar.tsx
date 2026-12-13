@@ -54,30 +54,25 @@ function subscribe(sub: Sub) {
 
 const pointer = { x: 0, y: 0, at: -Infinity, inside: false, touch: false }
 let pointerBound = false
-let activeAt = -Infinity
 
 function bindPointer() {
 
   if (pointerBound) return
 
   pointerBound = true
-  activeAt = performance.now() / 1000
 
   const seen = (e: PointerEvent) => {
 
     pointer.x = e.clientX
     pointer.y = e.clientY
-    pointer.at = activeAt = performance.now() / 1000
+    pointer.at = performance.now() / 1000
     pointer.inside = true
     pointer.touch = e.pointerType !== "mouse"
 
   }
 
-  const active = () => (activeAt = performance.now() / 1000)
   window.addEventListener("pointermove", seen, { passive: true })
   window.addEventListener("pointerdown", seen, { passive: true })
-  window.addEventListener("keydown", active, { passive: true })
-  window.addEventListener("wheel", active, { passive: true })
   document.documentElement.addEventListener("pointerleave", () => (pointer.inside = false))
   window.addEventListener("blur", () => (pointer.inside = false))
 
@@ -88,7 +83,6 @@ const watchingPointer = (t: number) => pointer.inside && (!pointer.touch || t - 
 const GAZE_X = 6.5
 const GAZE_Y = 4.5
 const GAZE_NEAR = 120
-const DOZE_AFTER = 75
 
 const C = 50
 const R = 31
@@ -245,7 +239,6 @@ const QUIRKS = {
   lookup: { len: 1.9, pose: (_p, s) => ({ ly: -4.2, lx: 1.5 * s, lock: 1, scale: 1.06 }) },
   sideeye: { len: 1.9, edge: 0.12, pose: (_p, s) => ({ lx: 6.2 * s, ly: 0.5, lid: 0.42, tilt: -0.1, lock: 1 }) },
   smirk: { len: 1.4, pose: (_p, s) => ({ ...wink(s, 0.45), cheek: 0.3, head: -4 * s }) },
-  startle: { len: 0.9, edge: 0.08, pose: (p) => ({ scale: 1.16, open: 1.15, lid: 0, hop: bounce(p, 1, 3), lock: 0.8 }) },
 } satisfies Record<string, Quirk>
 
 type QuirkId = keyof typeof QUIRKS
@@ -274,11 +267,11 @@ const TEMPERS: Record<string, Temper> = {
 
 const DEFAULT_TEMPER = "curious"
 
-type Fx = "think" | "sparkle" | "sweat" | "zzz"
-const FX: Fx[] = ["think", "sparkle", "sweat", "zzz"]
-const MOOD_FX: Partial<Record<DaubMood | "sleepy", Fx>> = { thinking: "think", happy: "sparkle", oops: "sweat", sleepy: "zzz" }
+type Fx = "think" | "sparkle" | "sweat"
+const FX: Fx[] = ["think", "sparkle", "sweat"]
+const MOOD_FX: Partial<Record<DaubMood, Fx>> = { thinking: "think", happy: "sparkle", oops: "sweat" }
 
-function moodPose(m: DaubMood | "sleepy", t: number, e: number): PoseBits {
+function moodPose(m: DaubMood, t: number, e: number): PoseBits {
 
   switch (m) {
     case "idle":
@@ -322,8 +315,6 @@ function moodPose(m: DaubMood | "sleepy", t: number, e: number): PoseBits {
       return { cheek: 0.95, scale: 1.04, lock: 0.3, lid: 0, tilt: 0, hop: -4 * Math.abs(Math.sin(e * 8)) * Math.exp(-e * 2.2), energy: 1.6 }
     case "oops":
       return { lx: 0, ly: 2.2, lock: 1, tilt: 0.75, lid: e < 0.3 ? 0 : 0.22, scale: e < 0.3 ? 1.15 : 0.96, head: -5, squash: e < 0.3 ? 0.94 : 1 }
-    case "sleepy":
-      return { lid: 0.64 + 0.14 * Math.sin(t * 0.7), tilt: 0.2, ly: 2, lock: 0.9, head: 5, cheek: 0, energy: 0.45 }
   }
 }
 
@@ -399,7 +390,6 @@ const eyeTransform = (x: number, s: number, sy: number) =>
 
 const STAR = "M0,-5Q0.9,-0.9 5,0Q0.9,0.9 0,5Q-0.9,0.9 -5,0Q-0.9,-0.9 0,-5Z"
 const DROP = "M0,-5C2.4,-1.6 3.6,0.8 3.6,2.4A3.6,3.6 0 0 1 -3.6,2.4C-3.6,0.8 -2.4,-1.6 0,-5Z"
-const ZED = "M-2.6,-2.6H2.6L-2.6,2.6H2.6"
 
 export function DaubAvatar({
   id,
@@ -552,14 +542,13 @@ export function DaubAvatar({
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
     const cur: Pose = { ...REST }
-    const fxw: Record<Fx, number> = { think: 0, sparkle: 0, sweat: 0, zzz: 0 }
+    const fxw: Record<Fx, number> = { think: 0, sparkle: 0, sweat: 0 }
     let phase = 0
     let last = 0
     let nextBlink = 0
     let blinkStart = -1
     let doubleBlink = false
     let nextQuirk = 0
-    let wasDozing = false
     let hoverAt = -1
     let center: { x: number, y: number, r: number } | null = null
     let gx = 0
@@ -587,12 +576,7 @@ export function DaubAvatar({
 
       const e = t - m.moodAt
 
-      const dozing = !still && m.mood === "idle" && t - activeAt > DOZE_AFTER
-
-      if (wasDozing && !dozing) m.pending = "startle"
-
-      wasDozing = dozing
-      const mood = dozing ? "sleepy" : m.mood
+      const mood = m.mood
 
       const hovered = !!center && !pointer.touch && Math.hypot(pointer.x - center.x, pointer.y - center.y) < center.r * 0.75
 
@@ -757,15 +741,6 @@ export function DaubAvatar({
           }
 
         else if (name === "sweat") parts[0]?.setAttribute("transform", `translate(81 ${(33 + Math.min(1, e / 1.2) * 6).toFixed(2)})`)
-
-        else if (name === "zzz")
-          for (let i = 0; i < parts.length; i++) {
-
-            const q = (t * 0.32 + i * 0.5) % 1
-            parts[i]!.setAttribute("transform", `translate(${(76 + q * 9).toFixed(2)} ${(28 - q * 20).toFixed(2)}) scale(${(0.55 + q * 0.55).toFixed(3)})`)
-            parts[i]!.setAttribute("opacity", Math.sin(q * Math.PI).toFixed(3))
-
-          }
       }
     }
 
@@ -853,10 +828,6 @@ export function DaubAvatar({
           </g>
           <g ref={(el) => void (fx.current.sweat = el)} opacity={0}>
             <path d={DROP} fill={SWEAT} transform="translate(81 33)" />
-          </g>
-          <g ref={(el) => void (fx.current.zzz = el)} opacity={0} fill="none" stroke={shade(color, -0.35)} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
-            <path d={ZED} />
-            <path d={ZED} />
           </g>
         </g>
       )}
