@@ -86,7 +86,7 @@ export function SiteFooter() {
       <div className="relative mt-8">
         <FooterHills className="relative h-[270px] sm:h-[350px]" />
         <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center gap-x-5 gap-y-2 px-5 pb-5 pt-3 text-[14px] text-ink-3 sm:px-6 lg:px-8">
-          <p className="rounded bg-page/70 px-1 backdrop-blur-[2px]">© {new Date().getFullYear()} Daubs</p>
+          <p className="rounded bg-page/70 px-1 backdrop-blur-[2px]">© {new Date().getFullYear()} Daubs Software</p>
           <StatusBadge className="-ml-1" />
         </div>
       </div>
