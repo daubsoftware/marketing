@@ -65,5 +65,6 @@ export const SOCIALS = [
   // { id: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
   // { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@" },
   // { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/" },
-  { id: "discord", label: "Discord", href: "https://discord.gg/" }
+  { id: "discord", label: "Discord", href: "https://discord.gg/" },
+  { id: "github", label: "GitHub", href: "https://github.com/daubsoftware" }
 ] as const

@@ -1,4 +1,4 @@
-import { DiscordSocialLogo, InstagramSocialLogo, LinkedInSocialLogo, PrivacyChoicesIcon, XSocialLogo, YouTubeSocialLogo } from "@/components/brandLogos"
+import { DiscordSocialLogo, GitHubSocialLogo, InstagramSocialLogo, LinkedInSocialLogo, PrivacyChoicesIcon, XSocialLogo, YouTubeSocialLogo } from "@/components/brandLogos"
 import { FooterHills } from "@/components/footerHills"
 import { ArrowRight, TikTok } from "@/components/icons"
 import { StatusBadge } from "@/components/statusBadge"
@@ -13,6 +13,7 @@ const SOCIAL_ICON: Record<(typeof SOCIALS)[number]["id"], (props: { className?: 
   // tiktok: TikTok,
   // linkedin: LinkedInSocialLogo,
   discord: DiscordSocialLogo,
+  github: GitHubSocialLogo,
 }
 
 const SOCIAL_SIZE: Partial<Record<(typeof SOCIALS)[number]["id"], string>> = {
