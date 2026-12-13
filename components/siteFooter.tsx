@@ -9,14 +9,14 @@ const link = "focus-ring -mx-1 inline-flex min-h-11 min-w-11 items-center gap-2 
 const SOCIAL_ICON: Record<(typeof SOCIALS)[number]["id"], (props: { className?: string }) => React.JSX.Element> = {
   x: XSocialLogo,
   youtube: YouTubeSocialLogo,
-  instagram: InstagramSocialLogo,
-  tiktok: TikTok,
-  linkedin: LinkedInSocialLogo,
+  // instagram: InstagramSocialLogo,
+  // tiktok: TikTok,
+  // linkedin: LinkedInSocialLogo,
   discord: DiscordSocialLogo,
 }
 
 const SOCIAL_SIZE: Partial<Record<(typeof SOCIALS)[number]["id"], string>> = {
-  tiktok: "size-5",
+  // tiktok: "size-5",
   youtube: "w-5",
   discord: "w-5",
 }
