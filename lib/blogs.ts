@@ -39,7 +39,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "where-daubs-is-today",
     title: "Where Daubs is today",
-    excerpt: "A quiet few months, a lot of work behind the scenes, and what happens next.",
+    excerpt: "A first look inside the workshop: what Daubs can do today, and how the first people get in.",
     category: "Updates",
     author: "Daubs team",
     publishedAt: "2026-12-15",
@@ -51,7 +51,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Hello from the workshop",
         paragraphs: [
-          "We've been quiet for a while. Not because nothing was happening, but because most of it happened where you couldn't see it yet. This is the first of these notes, an honest look at where things stand, with plenty of pictures."
+          "Daubs are small AI assistants, each made for one thing you do. We've been building them out of sight for a while, and this is the first time we're showing how far they've come. Think of it as an honest look inside the workshop, with plenty of pictures."
         ]
       },
       {
