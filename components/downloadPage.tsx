@@ -82,7 +82,6 @@ function PlatformCard({ p, index, mine, reveal, release }: { p: Platform, index:
 
         {href ? (
           <a href={href} className={button("primary", "lg", "mt-7 h-14 w-full rounded-2xl")}>
-            <Download className="size-5" />
             {p.kind === "desktop" ? "Download" : p.action}
           </a>
         ) : (
