@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { DownloadPageContent } from "@/components/downloadPage"
+import { latestDesktop } from "@/lib/release"
 
 export const metadata: Metadata = {
   title: "Download",
@@ -7,8 +8,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/download" },
 }
 
-export default function DownloadPage() {
+export const revalidate = 900
 
-  return <DownloadPageContent />
+export default async function DownloadPage() {
+
+  return <DownloadPageContent release={await latestDesktop()} />
 
 }

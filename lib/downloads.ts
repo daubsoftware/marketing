@@ -9,15 +9,17 @@ export type Platform = {
   href: string
 }
 
+export const WINDOWS_LATEST = "https://github.com/daubsoftware/builds/releases/latest/download/Daubs.exe"
+
 // set a link once that app is out
 export const PLATFORMS: Platform[] = [
   {
     id: "windows",
     name: "Windows",
     kind: "desktop",
-    detail: "—",
+    detail: "For Windows 10 and 11.",
     action: "Download for Windows",
-    href: process.env.NEXT_PUBLIC_DOWNLOAD_WINDOWS ?? "",
+    href: process.env.NEXT_PUBLIC_DOWNLOAD_WINDOWS || WINDOWS_LATEST,
   },
   {
     id: "macos",

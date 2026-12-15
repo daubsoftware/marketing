@@ -6,6 +6,7 @@ import { AndroidLogo, AppleLogo, LinuxLogo, WindowsLogo } from "@/components/bra
 import { ArrowRight, Download, ExternalLink } from "@/components/icons"
 import { button, cx } from "@/components/ui"
 import { detectPlatform, PLATFORMS, type Platform, type PlatformId } from "@/lib/downloads"
+import type { DesktopRelease } from "@/lib/release"
 import { APP_URL, WAITLIST_HREF } from "@/lib/site"
 
 const LOGO: Record<PlatformId, (props: { className?: string }) => React.JSX.Element> = {
@@ -31,11 +32,15 @@ const GROUPS = {
   },
 }
 
+const size = (bytes: number) => `${Math.round(bytes / 1024 / 1024)} MB`
+
 const ring = "radial-gradient(circle at 50% 50%, transparent 52px, black 64px, black 92px, transparent 150px)"
 
-function PlatformCard({ p, index, mine, reveal }: { p: Platform, index: number, mine: boolean, reveal: "load" | "view" }) {
+function PlatformCard({ p, index, mine, reveal, release }: { p: Platform, index: number, mine: boolean, reveal: "load" | "view", release: DesktopRelease | null }) {
 
   const Logo = LOGO[p.id]
+  const href = p.id === "windows" && release && !process.env.NEXT_PUBLIC_DOWNLOAD_WINDOWS ? release.url : p.href
+  const version = p.id === "windows" && href ? release : null
   const shown = { opacity: 1, y: 0 }
 
   return (
@@ -55,6 +60,7 @@ function PlatformCard({ p, index, mine, reveal }: { p: Platform, index: number, 
           )}
           style={{ maskImage: ring, WebkitMaskImage: ring }}
         />
+        {mine && <div aria-hidden className="dot-screen dot-wave absolute inset-0 text-ink/60" />}
         <div
           aria-hidden
           className="dot-screen absolute inset-0 text-ink/10"
@@ -74,8 +80,8 @@ function PlatformCard({ p, index, mine, reveal }: { p: Platform, index: number, 
         <h3 className="text-[24px] font-semibold tracking-[-0.02em]">{p.name}</h3>
         <p className="mt-1.5 flex-1 text-[16px] leading-snug text-ink-2">{p.detail}</p>
 
-        {p.href ? (
-          <a href={p.href} className={button("primary", "lg", "mt-7 h-14 w-full rounded-2xl")}>
+        {href ? (
+          <a href={href} className={button("primary", "lg", "mt-7 h-14 w-full rounded-2xl")}>
             <Download className="size-5" />
             {p.kind === "desktop" ? "Download" : p.action}
           </a>
@@ -87,6 +93,15 @@ function PlatformCard({ p, index, mine, reveal }: { p: Platform, index: number, 
           >
             Coming soon
           </button>
+        )}
+
+        {version && (
+          <p className="mt-3 flex items-center justify-center gap-3 text-[14px] text-ink-3">
+            <span>Version {version.version}, {size(version.size)}</span>
+            <a href={version.page} target="_blank" rel="noreferrer" className="rounded font-medium text-ink-2 underline-offset-4 transition-colors duration-150 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2">
+              What's new
+            </a>
+          </p>
         )}
       </div>
     </motion.li>
@@ -102,6 +117,7 @@ function Group({
   mine,
   reveal,
   cols,
+  release,
 }: {
   id: string
   title: string
@@ -110,6 +126,7 @@ function Group({
   mine: PlatformId | null
   reveal: "load" | "view"
   cols: string
+  release: DesktopRelease | null
 }) {
 
   return (
@@ -120,7 +137,7 @@ function Group({
       <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-ink-2 text-pretty">{lead}</p>
       <ul className={cx("mt-8 grid grid-cols-1 gap-6 lg:gap-8", cols)}>
         {items.map((p, i) => (
-          <PlatformCard key={p.id} p={p} index={i} mine={p.id === mine} reveal={reveal} />
+          <PlatformCard key={p.id} p={p} index={i} mine={p.id === mine} reveal={reveal} release={release} />
         ))}
       </ul>
     </section>
@@ -128,7 +145,7 @@ function Group({
 
 }
 
-export function DownloadPageContent() {
+export function DownloadPageContent({ release }: { release: DesktopRelease | null }) {
 
   const [mine, setMine] = useState<PlatformId | null>(null)
 
@@ -140,6 +157,7 @@ export function DownloadPageContent() {
 
   const current = PLATFORMS.find((p) => p.id === mine)
   const ready = current?.href ? current : null
+  const readyHref = ready?.id === "windows" && release && !process.env.NEXT_PUBLIC_DOWNLOAD_WINDOWS ? release.url : ready?.href
   const phoneFirst = current?.kind === "mobile"
 
   return (
@@ -171,7 +189,7 @@ export function DownloadPageContent() {
           >
             <div className="flex flex-wrap items-center justify-center gap-3">
               {ready ? (
-                <a href={ready.href} className={button("primary", "lg", "h-14 rounded-2xl px-7")}>
+                <a href={readyHref} className={button("primary", "lg", "h-14 rounded-2xl px-7")}>
                   <Download className="size-5" />
                   {ready.action}
                 </a>
@@ -206,6 +224,7 @@ export function DownloadPageContent() {
             mine={mine}
             reveal={i === 0 ? "load" : "view"}
             cols={GROUPS[kind].cols}
+            release={release}
           />
         ))}
       </div>
