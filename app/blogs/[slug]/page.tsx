@@ -1,7 +1,93 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { BlogArtwork } from "@/components/blogArtwork"
-import { BLOG_POSTS, getBlogPost } from "@/lib/blogs"
+import { cx } from "@/components/ui"
+import { BLOG_POSTS, getBlogPost, type BlogFigure } from "@/lib/blogs"
+
+const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g
+
+function Rich({ text }: { text: string }) {
+
+  const parts: React.ReactNode[] = []
+  let last = 0
+
+  for (const m of text.matchAll(LINK)) {
+
+    if (m.index > last) parts.push(text.slice(last, m.index))
+    parts.push(
+      <a
+        key={m.index}
+        href={m[2]}
+        className="focus-ring rounded-sm font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:decoration-ink"
+      >
+        {m[1]}
+      </a>,
+    )
+    last = m.index + m[0].length
+
+  }
+
+  if (last < text.length) parts.push(text.slice(last))
+
+  return <>{parts}</>
+
+}
+
+function Figure({ figure }: { figure: BlogFigure }) {
+
+  const caption = (
+    <figcaption className="mt-3 text-center text-[14px] text-ink-2 text-pretty">
+      {figure.caption && <>{figure.caption} </>}
+      <span className="whitespace-nowrap">(UI subject to change)</span>
+    </figcaption>
+  )
+
+  if (figure.kind === "phones") {
+
+    return (
+      <figure className="pt-2">
+        <div className={cx("flex justify-center", figure.images.length > 2 ? "gap-2.5 sm:gap-4" : "gap-4 sm:gap-6")}>
+          {figure.images.map((img) => (
+            <img
+              key={img.src}
+              src={img.src}
+              alt={img.alt}
+              width={img.width}
+              height={img.height}
+              loading="lazy"
+              decoding="async"
+              className={cx(
+                "h-auto max-w-[260px] rounded-[22px] border border-line bg-surface shadow-[0_1px_2px_oklch(0_0_0/0.04),0_12px_32px_-12px_oklch(0_0_0/0.18)] sm:rounded-[28px]",
+                figure.images.length > 2 ? "w-[32%]" : "w-[44%]",
+              )}
+            />
+          ))}
+        </div>
+        {caption}
+      </figure>
+    )
+
+  }
+
+  return (
+    <figure className="space-y-4 pt-2 lg:-mx-24">
+      {figure.images.map((img) => (
+        <img
+          key={img.src}
+          src={img.src}
+          alt={img.alt}
+          width={img.width}
+          height={img.height}
+          loading="lazy"
+          decoding="async"
+          className="h-auto w-full rounded-xl border border-line bg-surface shadow-[0_1px_2px_oklch(0_0_0/0.04),0_16px_40px_-16px_oklch(0_0_0/0.2)]"
+        />
+      ))}
+      {caption}
+    </figure>
+  )
+
+}
 
 export const dynamicParams = false
 
@@ -61,9 +147,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         <BlogArtwork art={post.art} size="hero" className="mt-10" />
 
-        <p className="mt-5 flex flex-wrap items-center justify-center gap-x-2 text-[14px] text-ink-2">
-          <span>{post.author}</span>
-          <span aria-hidden>·</span>
+        <p className="mt-5 flex flex-wrap items-center justify-center gap-x-3 text-[14px] text-ink-2">
+          <span className="font-medium text-ink">{post.author}</span>
           <time dateTime={post.publishedAt}>{post.fullDate}</time>
         </p>
       </header>
@@ -77,16 +162,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <h2 className="text-[22px] font-semibold leading-snug tracking-[-0.015em] text-ink sm:text-[24px]">{section.heading}</h2>
               {section.paragraphs.map((p, idx) => (
                 <p key={idx} className="text-[16px] leading-[1.7] text-ink-2 sm:text-[17px]">
-                  {p}
+                  <Rich text={p} />
                 </p>
               ))}
               {section.bullets && (
                 <ul className="list-disc space-y-2.5 pl-5 text-[16px] leading-[1.7] text-ink-2 marker:text-ink-3 sm:text-[17px]">
                   {section.bullets.map((b) => (
-                    <li key={b}>{b}</li>
+                    <li key={b}><Rich text={b} /></li>
                   ))}
                 </ul>
               )}
+              {section.figure && <Figure figure={section.figure} />}
             </section>
           ))}
         </div>

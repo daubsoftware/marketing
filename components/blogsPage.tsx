@@ -138,9 +138,8 @@ export function BlogsPageContent({ posts }: { posts: BlogPost[] }) {
                     {post.title}
                   </h2>
                   <p className="mt-1.5 line-clamp-3 text-[15px] leading-relaxed text-ink-2">{post.excerpt}</p>
-                  <p className="mt-3 flex flex-wrap items-center gap-x-1.5 text-[13px] text-ink-2">
-                    <span>{post.author}</span>
-                    <span aria-hidden>·</span>
+                  <p className="mt-3 flex flex-wrap items-center gap-x-3 text-[13px] text-ink-2">
+                    <span className="font-medium text-ink">{post.author}</span>
                     <time dateTime={post.publishedAt}>{post.date}</time>
                   </p>
                 </a>
