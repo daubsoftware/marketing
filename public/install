@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+RELEASES="https://github.com/daubsoftware/builds/releases"
+
+fail() {
+  echo "error: $*" >&2
+  exit 1
+}
+
+as_root() {
+  if [ "$(id -u)" = 0 ]; then
+    "$@"
+  elif command -v sudo > /dev/null; then
+    sudo "$@"
+  else
+    fail "sudo is required to install Daubs"
+  fi
+}
+
+main() {
+  local tag="${1:-}" from="$RELEASES/latest/download" file
+
+  if [ -n "$tag" ]; then from="$RELEASES/download/$tag"; fi
+
+  case "$(uname -sm)" in
+    "Linux x86_64") ;;
+    Linux*) fail "Daubs for Linux needs a 64-bit Intel or AMD processor" ;;
+    *) fail "this script is for Linux. Other systems: https://www.daubs.app/download" ;;
+  esac
+
+  if [ -f /etc/debian_version ] && command -v apt-get > /dev/null; then
+    file="Daubs.deb"
+  elif command -v pacman > /dev/null; then
+    file="Daubs.pkg.tar.zst"
+  else
+    fail "this script needs pacman or apt. On other systems use the AppImage: $from/Daubs.AppImage"
+  fi
+
+  dir="$(mktemp -d)"
+  trap 'rm -rf "$dir"' EXIT
+  chmod 755 "$dir"
+
+  echo "Downloading Daubs..."
+  curl -fL --progress-bar -o "$dir/$file" "$from/$file" || fail "couldn't download $from/$file"
+
+  echo "Installing Daubs..."
+  if [ "$file" = "Daubs.deb" ]; then
+    as_root apt-get install -y "$dir/$file" < /dev/null || fail "apt couldn't install Daubs"
+  else
+    as_root pacman -U --noconfirm "$dir/$file" < /dev/null || fail "pacman couldn't install Daubs"
+  fi
+
+  echo "Daubs is installed. Open it from your app menu."
+}
+
+main "$@"

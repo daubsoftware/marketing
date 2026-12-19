@@ -29,6 +29,7 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
         ],
       },
+      { source: "/install", headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }] },
     ]
 
   },
