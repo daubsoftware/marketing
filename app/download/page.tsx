@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/download" },
 }
 
-export const revalidate = 900
+export const revalidate = 120
 
 export default async function DownloadPage() {
 
