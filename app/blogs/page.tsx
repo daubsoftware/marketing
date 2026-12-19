@@ -4,7 +4,7 @@ import { BLOG_POSTS } from "@/lib/blogs"
 
 export const metadata: Metadata = {
   title: "Blogs",
-  description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+  description: "Product updates and news from the Daubs team.",
   alternates: { canonical: "/blogs" },
 }
 

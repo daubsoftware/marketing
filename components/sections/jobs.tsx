@@ -10,8 +10,8 @@ const JOBS: { daub: string, icon: AppIcon, name: string, job: string }[] = [
   { daub: "emerald", icon: Dumbbell, name: "Gym Coach", job: "Plans your workouts around your week." },
   { daub: "marigold", icon: Calculator, name: "Money Check", job: "Works out budgets and splits, to the cent." },
   { daub: "violet", icon: Code, name: "Code Helper", job: "Writes code and runs it to check the answer." },
-  { daub: "magenta", icon: Pen, name: "Writing Editor", job: "Tightens your drafts and keeps your voice." },
-  { daub: "tangerine", icon: CalendarAdd, name: "Week Planner", job: "Lines up your calendar and to-dos." },
+  { daub: "magenta", icon: Pen, name: "Writing Editor", job: "Shortens your drafts without changing how you sound." },
+  { daub: "tangerine", icon: CalendarAdd, name: "Week Planner", job: "Fits your to-dos around your calendar." },
 ]
 
 const PRESET = new Map(DAUB_PRESETS.map((d) => [d.id, d]))
@@ -23,7 +23,7 @@ export function Jobs() {
       <SectionHead
         id="make-title"
         title="Give each Daub a job"
-        lead="Start with one of these, then make it yours: its name, look, personality and tools."
+        lead="Start from one of these and change what you like, or write your own."
       />
 
       <ul className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

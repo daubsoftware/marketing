@@ -7,7 +7,7 @@ const models = new Intl.ListFormat("en", { type: "disjunction" }).format(DAUB_MO
 const FAQ: { q: string, a: string }[] = [
   {
     q: "What is a Daub?",
-    a: "An AI helper you shape yourself. You give it a name, a color and a look, pick its personality, tell it what it's for and choose which tools it may use. Most people end up with a few: one for studying, one for work, one for the gym.",
+    a: "An AI assistant with one job. You give it a name, a look and a personality, tell it what it's for and choose which tools it may use. You can have several: one for studying, one for work, one for the gym.",
   },
   {
     q: "When can I start?",
@@ -15,7 +15,7 @@ const FAQ: { q: string, a: string }[] = [
   },
   {
     q: "How much does Daubs cost?",
-    a: "For now Daubs is open only to beta testers, who get Max without paying while they help us test it. After the beta there are three plans, Pro, Ultra and Max, with every Daub and every tool and more room each day the higher you go. There's no free plan.",
+    a: "For now Daubs is open only to beta testers, who get Max without paying while they help us test it. After the beta there are three plans, Pro, Ultra and Max. All of them have every tool, and the bigger ones have higher daily limits. There's no free plan.",
   },
   {
     q: "Which AI models do Daubs run on?",
@@ -27,7 +27,7 @@ const FAQ: { q: string, a: string }[] = [
   },
   {
     q: "Does it remember me?",
-    a: "If you turn Memory on for a Daub, it remembers what matters about you across chats. Settings lists everything it keeps, and you can change or delete any of it.",
+    a: "If you turn Memory on for a Daub, it remembers things about you between chats. Settings lists everything it keeps, and you can change or delete any of it.",
   },
   {
     q: "Do I need to install anything?",
@@ -40,7 +40,7 @@ export function Faq() {
   return (
     <section aria-labelledby="faq-title" id="faq" className="border-t border-line">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 sm:py-32 lg:grid-cols-[1fr_1.4fr]">
-        <SectionHead id="faq-title" title="Questions, answered" />
+        <SectionHead id="faq-title" title="Common questions" />
         <div data-reveal className="lg:min-h-[37rem]">
           <div className="divide-y divide-line border-y border-line">
             {FAQ.map((f) => (

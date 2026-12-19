@@ -4,17 +4,17 @@ const ITEMS: { icon: AppIcon, title: string, body: string }[] = [
   {
     icon: Brain,
     title: "See what it remembers",
-    body: "With Memory on, a Daub keeps what matters about you across chats. Everything it keeps is listed in Settings, where you can change or remove it.",
+    body: "With Memory on, a Daub keeps notes about you. You can read, change or delete each one.",
   },
   {
     icon: Download,
     title: "Take your data with you",
-    body: "Download everything in your account as one file: your Daubs, your chats and your settings. Any time, no request form.",
+    body: "One file with your Daubs, your chats and your settings.",
   },
   {
     icon: Trash2,
-    title: "Start over in one step",
-    body: "Delete all your chats at once from Settings. Your Daubs and profile stay, so you can pick up fresh.",
+    title: "Clear your chats",
+    body: "Deletes every chat at once. Your Daubs and your profile stay.",
   },
 ]
 
@@ -34,10 +34,10 @@ export function Control() {
         <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
           <div data-reveal className="max-w-3xl">
             <h2 id="control-title" className="text-[40px] font-semibold leading-[1.02] tracking-[-0.03em] text-balance sm:text-[56px] lg:text-[64px]">
-              Your Daubs, your data
+              See&nbsp;it, download&nbsp;it, delete&nbsp;it
             </h2>
             <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-on-ink/75 text-pretty sm:text-[19px] dark:text-ink-2">
-              A helper you talk to every day should never be a black box. You can see, keep and clear what&apos;s yours.
+              Your data is in Settings, and you don&apos;t have to ask us for it.
             </p>
           </div>
 

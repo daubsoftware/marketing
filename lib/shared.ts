@@ -135,7 +135,7 @@ export const PLANS: Record<PlanId, Plan> = {
   pro: {
     id: "pro",
     name: "Pro",
-    tagline: "For people who talk to their Daubs every day.",
+    tagline: "For everyday use.",
     allowance: 5,
     perMinute: 40,
     daubs: 100,
@@ -146,7 +146,7 @@ export const PLANS: Record<PlanId, Plan> = {
   ultra: {
     id: "ultra",
     name: "Ultra",
-    tagline: "More room for heavy, all-day use.",
+    tagline: "For all-day use.",
     allowance: 20,
     perMinute: 60,
     daubs: 300,
@@ -157,7 +157,7 @@ export const PLANS: Record<PlanId, Plan> = {
   max: {
     id: "max",
     name: "Max",
-    tagline: "The most room, for when your Daubs never stop.",
+    tagline: "For when Ultra isn't enough.",
     allowance: 50,
     perMinute: 100,
     daubs: 1000,

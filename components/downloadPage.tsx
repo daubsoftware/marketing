@@ -22,12 +22,12 @@ const ease = [0.2, 0.8, 0.2, 1] as const
 const GROUPS = {
   desktop: {
     title: "On your computer",
-    lead: "Everything in the web app, plus a browser on your computer that a Daub can use for you, and Proton Mail through Proton Mail Bridge.",
+    lead: "Get the app if you want a Daub to use a browser on your computer or read your Proton Mail. The web version can't do either.",
     cols: "md:grid-cols-3",
   },
   mobile: {
     title: "On your phone",
-    lead: "Talk to your Daubs wherever you are. Your chats stay in sync with your computer and the web.",
+    lead: "The same chats you have on your computer and on the web.",
     cols: "md:grid-cols-2",
   },
 }
@@ -259,14 +259,6 @@ export function DownloadPageContent({ release }: { release: DesktopRelease | nul
           >
             Daubs on every device
           </motion.h1>
-          <motion.p
-            className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-ink-2 text-pretty sm:text-[19px]"
-            initial={{ opacity: 0, y: 12, filter: "blur(5px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            Your Daubs, chats and settings go with you: on your computer, on your phone and in your browser.
-          </motion.p>
 
           <motion.div
             className="mt-10 flex flex-col items-center gap-4"
@@ -295,12 +287,10 @@ export function DownloadPageContent({ release }: { release: DesktopRelease | nul
             </div>
             <p className="min-h-[1lh] text-[15px] text-ink-3">
               {current?.command
-                ? "Paste it into your terminal, or pick another device below."
-                : ready
-                ? "Or pick another device below."
-                : current
+                ? "Paste it into your terminal."
+                : current && !ready
                   ? `Daubs for ${current.name} is coming soon. Join the waitlist and we'll email you when it's out.`
-                  : "The apps are coming soon. Join the waitlist and we'll email you when they're out."}
+                  : null}
             </p>
           </motion.div>
         </div>

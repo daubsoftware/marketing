@@ -34,7 +34,7 @@ const FAQ: { q: string, a: string }[] = [
   },
   {
     q: "How are the plans different?",
-    a: "In how much room you get each day (messages, searches, code runs, other tool uses and your AI budget), how many Daubs you can make, and the models. Every plan has every Daub, every tool and DeepSeek. Ultra and Max add Claude Haiku.",
+    a: "In how much you can use each day (messages, searches, code runs, other tool uses and your AI budget), how many Daubs you can make, and the models. Every plan has every Daub, every tool and DeepSeek. Ultra and Max add Claude Haiku.",
   },
   {
     q: "When can I get Pro, Ultra or Max?",
@@ -99,7 +99,7 @@ export function PricingPageContent() {
               animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
               transition={{ duration: 0.8, type: "spring", bounce: 0.35 }}
             >
-              Pick the room you need
+              Every plan has every tool
             </motion.h1>
             <motion.p
               className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-ink-2 text-pretty sm:text-[19px]"
@@ -107,7 +107,7 @@ export function PricingPageContent() {
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              Every plan gets every Daub and every tool. Ultra and Max add Claude, and bigger plans give you more room each day.
+              You pay for higher daily limits and for the Claude models.
             </motion.p>
 
             <motion.div

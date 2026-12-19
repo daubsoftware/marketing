@@ -1,10 +1,8 @@
-import { DAUB_MODELS, TOOLS, type ToolId } from "@/lib/shared"
+import { DAUB_MODELS } from "@/lib/shared"
 import { GmailLogo, GoogleCalendarLogo, GoogleDriveLogo, ProtonMailLogo } from "@/components/brandLogos"
 import { DaubAvatar } from "@/components/daubAvatar"
 import { Check, Code, Globe } from "@/components/icons"
 import { SectionHead } from "@/components/ui"
-
-const hint = (id: ToolId) => TOOLS.find((t) => t.id === id)!.hint
 
 function Scene({ tint, children }: { tint: string, children: React.ReactNode }) {
 
@@ -47,7 +45,7 @@ const CARDS: { title: string, body: string, tint: string, scene: React.ReactNode
   },
   {
     title: "Looks things up",
-    body: hint("web_search"),
+    body: "Finds current facts and news, and links to where it found them.",
     tint: "#14C9E4",
     scene: (
       <div className={`${panel} max-w-[260px] p-3.5`}>
@@ -69,7 +67,7 @@ const CARDS: { title: string, body: string, tint: string, scene: React.ReactNode
   },
   {
     title: "Remembers you",
-    body: "With Memory on, a Daub keeps what matters about you across chats.",
+    body: "Turn Memory on and it still knows in the next chat what you told it in this one.",
     tint: "#976DFF",
     scene: (
       <div className={`${panel} max-w-[250px] px-4 py-3`}>
@@ -87,7 +85,7 @@ const CARDS: { title: string, body: string, tint: string, scene: React.ReactNode
   },
   {
     title: "Runs code",
-    body: hint("run_code"),
+    body: "Writes and runs code to get a number right instead of guessing it.",
     tint: "#18C48B",
     scene: (
       <div className="elev-1 mx-auto max-w-[250px] rounded-xl bg-ink p-3.5 font-mono text-[12px] leading-relaxed text-on-ink dark:bg-surface-3 dark:text-ink">
@@ -102,7 +100,7 @@ const CARDS: { title: string, body: string, tint: string, scene: React.ReactNode
   },
   {
     title: "Asks other Daubs",
-    body: hint("ask_daub"),
+    body: "Your Trip Planner can check the budget with Money Check before it answers you.",
     tint: "#FB4D67",
     scene: (
       <div className="mx-auto flex w-fit items-center">
@@ -120,7 +118,7 @@ const CARDS: { title: string, body: string, tint: string, scene: React.ReactNode
   },
   {
     title: "Browses for you",
-    body: hint("cloud_browser"),
+    body: "Goes through a whole site to find what you asked for, including pages a plain link can't open.",
     tint: "#FB8524",
     scene: (
       <div className={`${panel} max-w-[260px] overflow-hidden`}>
@@ -150,8 +148,8 @@ export function Tools() {
       <SectionHead
         size="display"
         id="tools-title"
-        title="Daubs do more than talk"
-        lead={`They look things up, read pages and files, do exact math and run code, and you see every step. Turn tools on or off for each Daub, and pick the model it runs on: ${models}.`}
+        title="What a Daub can do"
+        lead={`You decide which tools each Daub gets and whether it runs on ${models}. While it works, you see every step.`}
       />
 
       <ul className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -170,7 +168,7 @@ export function Tools() {
           </li>
         ))}
       </ul>
-      <p className="mt-6 text-[15px] text-ink-3">Also: a calculator, date and time, reading files and pages, and a browser.</p>
+      <p className="mt-6 text-[15px] text-ink-3">Daubs can also read your files and do exact math.</p>
     </section>
   )
 }

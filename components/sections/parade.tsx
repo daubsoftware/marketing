@@ -124,8 +124,8 @@ export function Parade() {
         </h2>
         <div data-reveal style={{ "--i": 1 } as React.CSSProperties} className="space-y-3 text-[17px] leading-relaxed text-ink-2 lg:pt-2">
           <p>
-            <strong className="font-semibold text-ink">One assistant for everything ends up good at nothing.</strong> A Daub has
-            one job: your research, your trips, your code, your week. It knows that job and remembers how you work.
+            <strong className="font-semibold text-ink">Tell a Daub what it&apos;s for once, and every new chat starts from there.</strong> Make
+            one for your research, one for your trips and one for your code.
           </p>
         </div>
       </div>

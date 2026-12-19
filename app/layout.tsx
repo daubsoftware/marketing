@@ -11,7 +11,7 @@ const raleway = Raleway({ subsets: ["latin", "latin-ext"], variable: "--font-ral
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
 
 const description =
-  "Daubs are small AI helpers you shape yourself: a name, a color, a personality and the tools it can use. Then just talk."
+  "Make AI assistants that each do one job. You choose the name, the personality, the model and the tools."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
