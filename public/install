@@ -19,7 +19,33 @@ as_root() {
   fi
 }
 
+install_arch() {
+
+  as_root pacman -U --noconfirm "$1" < /dev/null && return
+
+  if ! { : < /dev/tty; } 2> /dev/null; then
+    fail "pacman couldn't install Daubs. Run 'sudo pacman -Syu' and try again"
+  fi
+
+  echo
+  echo "Your system is probably out of date. Updating it first..."
+
+  as_root pacman -Syu < /dev/tty || fail "the system wasn't updated, so Daubs isn't installed"
+  as_root pacman -U --noconfirm "$1" < /dev/null || fail "pacman couldn't install Daubs"
+}
+
+install_debian() {
+  as_root apt-get install -y "$1" < /dev/null && return
+
+  echo
+  echo "Refreshing the package list and trying again..."
+
+  as_root apt-get update < /dev/null || fail "apt couldn't refresh the package list"
+  as_root apt-get install -y "$1" < /dev/null || fail "apt couldn't install Daubs"
+}
+
 main() {
+
   local tag="${1:-}" from="$RELEASES/latest/download" file
 
   if [ -n "$tag" ]; then from="$RELEASES/download/$tag"; fi
@@ -47,9 +73,9 @@ main() {
 
   echo "Installing Daubs..."
   if [ "$file" = "Daubs.deb" ]; then
-    as_root apt-get install -y "$dir/$file" < /dev/null || fail "apt couldn't install Daubs"
+    install_debian "$dir/$file"
   else
-    as_root pacman -U --noconfirm "$dir/$file" < /dev/null || fail "pacman couldn't install Daubs"
+    install_arch "$dir/$file"
   fi
 
   echo "Daubs is installed. Open it from your app menu."
