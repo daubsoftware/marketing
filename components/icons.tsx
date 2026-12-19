@@ -21,6 +21,7 @@ import {
   CheckmarkCircle02Icon,
   TiktokIcon,
   ComputerIcon,
+  CopyIcon,
   Delete02Icon,
   Download04Icon,
   File01Icon,
@@ -75,6 +76,7 @@ export const CircleCheck = make(CheckmarkCircle02Icon, "CircleCheck")
 export const Sun = make(Sun03Icon, "Sun")
 export const Moon = make(Moon02Icon, "Moon")
 export const Lock = make(SquareLock02Icon, "Lock")
+export const Copy = make(CopyIcon, "Copy")
 export const Download = make(Download04Icon, "Download")
 export const Trash2 = make(Delete02Icon, "Trash2")
 export const Globe = make(Globe02Icon, "Globe")

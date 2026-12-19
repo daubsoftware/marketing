@@ -1,9 +1,9 @@
 "use client"
 
 import { motion, MotionConfig } from "framer-motion"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { AndroidLogo, AppleLogo, LinuxLogo, WindowsLogo } from "@/components/brandLogos"
-import { ArrowRight, Download, ExternalLink } from "@/components/icons"
+import { ArrowRight, Check, Copy, Download, ExternalLink } from "@/components/icons"
 import { button, cx } from "@/components/ui"
 import { detectPlatform, PLATFORMS, type Platform, type PlatformId } from "@/lib/downloads"
 import type { DesktopRelease } from "@/lib/release"
@@ -35,6 +35,92 @@ const GROUPS = {
 const size = (bytes: number) => `${Math.round(bytes / 1024 / 1024)} MB`
 
 const ring = "radial-gradient(circle at 50% 50%, transparent 52px, black 64px, black 92px, transparent 150px)"
+
+function useCopy(text: string) {
+
+  const [state, setState] = useState<"idle" | "copied" | "failed">("idle")
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const copy = async () => {
+
+    const ok = await navigator.clipboard.writeText(text).then(() => true, () => false)
+
+    setState(ok ? "copied" : "failed")
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setState("idle"), 2500)
+
+    return ok
+
+  }
+
+  return { state, copy }
+
+}
+
+function CopyIcon({ copied, className }: { copied: boolean, className: string }) {
+
+  const layer = "col-start-1 row-start-1 transition-[opacity,scale] duration-150 motion-reduce:transition-none"
+
+  return (
+    <span aria-hidden className="grid">
+      <Copy className={cx(className, layer, copied && "scale-75 opacity-0")} />
+      <Check className={cx(className, layer, !copied && "scale-75 opacity-0")} />
+    </span>
+  )
+
+}
+
+function InstallCommand({ command }: { command: string }) {
+
+  const { state, copy } = useCopy(command)
+  const code = useRef<HTMLElement>(null)
+
+  const onCopy = async () => {
+
+    if (await copy() || !code.current) return
+
+    getSelection()?.selectAllChildren(code.current)
+
+  }
+
+  return (
+    <div className="mt-7">
+      <div className="rounded-2xl bg-surface-3 p-4 text-[13px] leading-5">
+        <button
+          type="button"
+          onClick={onCopy}
+          aria-label="Copy install command"
+          className="focus-ring float-right -my-3 -mr-3 ml-1 grid size-11 place-items-center rounded-xl text-ink-2 transition-colors duration-150 hover:text-ink"
+        >
+          <CopyIcon copied={state === "copied"} className="size-5" />
+        </button>
+        <code ref={code} className="font-mono wrap-anywhere">{command}</code>
+      </div>
+      <p role="status" className="mt-3 min-h-[1lh] text-center text-[14px] text-ink-3">
+        {state === "copied" ? "Copied" : state === "failed" ? "Couldn't copy, press Ctrl+C" : "Paste it into your terminal"}
+      </p>
+    </div>
+  )
+
+}
+
+function CopyCommandButton({ command, label }: { command: string, label: string }) {
+
+  const { state, copy } = useCopy(command)
+
+  return (
+    <button type="button" onClick={copy} className={button("primary", "lg", "h-14 rounded-2xl px-7")}>
+      <CopyIcon copied={state === "copied"} className="size-5" />
+      <span className="grid" aria-live="polite">
+        <span aria-hidden className="invisible col-start-1 row-start-1">{label}</span>
+        <span className="col-start-1 row-start-1">{state === "copied" ? "Copied" : state === "failed" ? "Couldn't copy" : label}</span>
+      </span>
+    </button>
+  )
+
+}
 
 function PlatformCard({ p, index, mine, reveal, release }: { p: Platform, index: number, mine: boolean, reveal: "load" | "view", release: DesktopRelease | null }) {
 
@@ -80,7 +166,9 @@ function PlatformCard({ p, index, mine, reveal, release }: { p: Platform, index:
         <h3 className="text-[24px] font-semibold tracking-[-0.02em]">{p.name}</h3>
         <p className="mt-1.5 flex-1 text-[16px] leading-snug text-ink-2">{p.detail}</p>
 
-        {href ? (
+        {p.command ? (
+          <InstallCommand command={p.command} />
+        ) : href ? (
           <a href={href} className={button("primary", "lg", "mt-7 h-14 w-full rounded-2xl")}>
             {p.kind === "desktop" ? "Download" : p.action}
           </a>
@@ -187,7 +275,9 @@ export function DownloadPageContent({ release }: { release: DesktopRelease | nul
             transition={{ duration: 0.6, delay: 0.15 }}
           >
             <div className="flex flex-wrap items-center justify-center gap-3">
-              {ready ? (
+              {current?.command ? (
+                <CopyCommandButton command={current.command} label={current.action} />
+              ) : ready ? (
                 <a href={readyHref} className={button("primary", "lg", "h-14 rounded-2xl px-7")}>
                   <Download className="size-5" />
                   {ready.action}
@@ -204,7 +294,9 @@ export function DownloadPageContent({ release }: { release: DesktopRelease | nul
               </a>
             </div>
             <p className="min-h-[1lh] text-[15px] text-ink-3">
-              {ready
+              {current?.command
+                ? "Paste it into your terminal, or pick another device below."
+                : ready
                 ? "Or pick another device below."
                 : current
                   ? `Daubs for ${current.name} is coming soon. Join the waitlist and we'll email you when it's out.`

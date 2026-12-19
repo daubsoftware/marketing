@@ -7,6 +7,7 @@ export type Platform = {
   detail: string
   action: string
   href: string
+  command?: string
 }
 
 export const WINDOWS_LATEST = "https://github.com/daubsoftware/builds/releases/latest/download/Daubs.exe"
@@ -33,9 +34,10 @@ export const PLATFORMS: Platform[] = [
     id: "linux",
     name: "Linux",
     kind: "desktop",
-    detail: "—",
-    action: "Download for Linux",
-    href: process.env.NEXT_PUBLIC_DOWNLOAD_LINUX ?? "",
+    detail: "For Arch, Ubuntu and Debian.",
+    action: "Copy install command",
+    href: "",
+    command: "curl -fsSL https://daubs.app/install | bash",
   },
   {
     id: "ios",
